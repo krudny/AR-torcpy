@@ -315,16 +315,20 @@ def fib_chunk_seq(leaf_ns: Sequence[int]) -> int:
     return total
 
 
-def fib_torc_nested(n: int, cutoff: int) -> tuple[int, float]:
+def fib_torc_nested(n: int, cutoff: int) -> tuple[int, float, float]:
     """Zagnieżdżony równoległy Fibonacci w torcpy (Listing 1 z artykułu SoftwareX 2020).
 
-    Zwraca parę (fib(n), critical_path_dispatch_s), gdzie drugi element mierzy
-    czas narzutu wywołań `torc.submit` wzdłuż ścieżki krytycznej drzewa zadań.
+    Zwraca trójkę (fib(n), critical_path_dispatch_s, total_leaf_cpu_s):
+    - critical_path_dispatch_s: czas wywołań `torc.submit` wzdłuż ścieżki krytycznej,
+    - total_leaf_cpu_s: suma czystego czasu obliczeń liści `fib_seq` (pomaga odróżnić
+      rzeczywistą pracę CPU od narzutu `torc.wait()` / kradzieży / `yieldtime`).
     """
     if n < 2:
-        return n, 0.0
+        return n, 0.0, 0.0
     if n <= cutoff:
-        return fib_seq(n), 0.0
+        t_leaf0 = time.perf_counter()
+        val = fib_seq(n)
+        return val, 0.0, time.perf_counter() - t_leaf0
 
     import torcpy as torc  # type: ignore
 
@@ -335,6 +339,6 @@ def fib_torc_nested(n: int, cutoff: int) -> tuple[int, float]:
 
     torc.wait()
 
-    val1, disp1 = task1.result()
-    val2, disp2 = task2.result()
-    return val1 + val2, local_dispatch + max(disp1, disp2)
+    val1, disp1, leaf1 = task1.result()
+    val2, disp2, leaf2 = task2.result()
+    return val1 + val2, local_dispatch + max(disp1, disp2), leaf1 + leaf2

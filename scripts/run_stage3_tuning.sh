@@ -80,11 +80,11 @@ submit_tuning_group() {
 
 echo "=== ETAP 3: strojenie parametrów torcpy (repeats=${REPEATS}) ==="
 
-# 1 węzeł (8 procesów x 2 CPU = 16 CPU)
-submit_tuning_group "s3_1node_tuning"  1 8 2 "00:50:00"
+# 1 węzeł (8 procesów x 2 CPU = 16 CPU) [szac. ~8 min]
+submit_tuning_group "s3_1node_tuning"  1 8 2 "00:25:00"
 
-# 2 węzły (16 procesów x 2 CPU = 32 CPU łącznie)
-submit_tuning_group "s3_2nodes_tuning" 2 8 2 "00:50:00"
+# 2 węzły (16 procesów x 2 CPU = 32 CPU łącznie) [szac. ~7.5 min]
+submit_tuning_group "s3_2nodes_tuning" 2 8 2 "00:25:00"
 
 echo ""
 if [ "${DRY_RUN}" -eq 1 ]; then

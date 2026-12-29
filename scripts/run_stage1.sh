@@ -86,23 +86,23 @@ submit_group() {
 
 echo "=== ETAP 1: wysyłanie zgrupowanych zadań benchmarkowych (repeats=${REPEATS}) ==="
 
-# 1. 1 węzeł: sekwencyjny baseline T_1 + multiprocessing (1..16 procesów + chunksize)
-submit_group "s1_1node_baseline_mp"      1 1  16 "00:45:00"
+# 1. 1 węzeł: sekwencyjny baseline T_1 + multiprocessing (1..16 procesów + chunksize) [szac. ~5 min]
+submit_group "s1_1node_baseline_mp"      1 1  16 "00:15:00"
 
-# 2. 1 węzeł: torcpy (P=1..16, WORKERS=1 => 2 CPU/proces: worker + serwer, stealing 0/1, chunksize)
-submit_group "s1_1node_torcpy_w1"        1 16 2  "00:50:00"
+# 2. 1 węzeł: torcpy (P=1..16, WORKERS=1 => 2 CPU/proces: worker + serwer, stealing 0/1, chunksize) [szac. ~9 min]
+submit_group "s1_1node_torcpy_w1"        1 16 2  "00:25:00"
 
-# 3. 1 węzeł: torcpy wątki vs procesy (P=1,2,4 x WORKERS=1,2,4 => 5 CPU/proces: do 4 workerów + serwer)
-submit_group "s1_1node_torcpy_threads"   1 4  5  "00:40:00"
+# 3. 1 węzeł: torcpy wątki vs procesy (P=1,2,4 x WORKERS=1,2,4 => 5 CPU/proces: do 4 workerów + serwer) [szac. ~9.5 min]
+submit_group "s1_1node_torcpy_threads"   1 4  5  "00:25:00"
 
-# 4. 2 węzły: torcpy (P=2,4,8,16 x stealing 0/1, chunksize, oraz hybrydowo WORKERS=2 => 3 CPU/proces)
-submit_group "s1_2nodes_torcpy"          2 8  3  "00:50:00"
+# 4. 2 węzły: torcpy (P=2,4,8,16 x stealing 0/1, chunksize, oraz hybrydowo WORKERS=2 => 3 CPU/proces) [szac. ~9 min]
+submit_group "s1_2nodes_torcpy"          2 8  3  "00:25:00"
 
-# 5. 1 węzeł: mpi4py.futures (P=2,3,5,9,17 => W=1,2,4,8,16 workerów + 1 master)
-submit_group "s1_1node_mpi4py_futures"   1 17 1  "00:40:00"
+# 5. 1 węzeł: mpi4py.futures (P=2,3,5,9,17 => W=1,2,4,8,16 workerów + 1 master) [szac. ~4 min]
+submit_group "s1_1node_mpi4py_futures"   1 17 1  "00:15:00"
 
-# 6. 2 węzły: mpi4py.futures (P=3,5,9,17 => W=2,4,8,16 workerów + 1 master na 2 węzłach)
-submit_group "s1_2nodes_mpi4py_futures"  2 9  1  "00:40:00"
+# 6. 2 węzły: mpi4py.futures (P=3,5,9,17 => W=2,4,8,16 workerów + 1 master na 2 węzłach) [szac. ~2.5 min]
+submit_group "s1_2nodes_mpi4py_futures"  2 9  1  "00:15:00"
 
 echo ""
 if [ "${DRY_RUN}" -eq 1 ]; then

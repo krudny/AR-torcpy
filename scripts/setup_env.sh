@@ -40,9 +40,11 @@ print(f"MPI library:    {MPI.Get_library_version().splitlines()[0]}")
 PY
 
 echo "=== [4/5] Instalacja torcpy (bez nadpisywania mpi4py) oraz narzędzi profilowania/analizy ==="
-# Pakiety pomocnicze (zależności runtime torcpy oprócz mpi4py + profiling + wykresy)
+# Zależności runtime torcpy (bez mpi4py — pochodzi z modułu klastrowego) + profiling + wykresy.
+# Uwaga: cma i pytest z setup.py torcpy są używane wyłącznie przez przykłady/testy torcpy,
+# więc nie są wymagane przez nasze benchmarki (pip może jedynie wypisać o nich informację).
 python3 -m pip install --upgrade pip setuptools wheel
-python3 -m pip install termcolor py-spy pandas matplotlib
+python3 -m pip install termcolor coloredlogs humanfriendly py-spy pandas matplotlib
 
 # Instalacja archiwalnego IBM/torc_py z --no-deps, aby pip NIE kompilował ani nie nadpisywał mpi4py
 TORCPY_TMP="$(mktemp -d)"

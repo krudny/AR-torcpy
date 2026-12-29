@@ -447,6 +447,69 @@ def plot_workers_gil_impact(summary: pd.DataFrame, out_dir: Path, agg: str) -> N
     print(f"[PLOT] Zapisano: {out_path}")
 
 
+def plot_chunksize_impact(summary: pd.DataFrame, out_dir: Path, agg: str) -> None:
+    sub = summary[
+        (summary["benchmark"] == "uneven_map")
+        & (summary["stage"].isin(["stage1", "manual", "smoke"]))
+        & (summary["torcpy_workers"] == 1)
+    ].copy()
+    if sub.empty or sub["chunksize"].nunique() < 2:
+        print("[SKIP] Brak danych dla różnych wartości chunksize (np. 1/4/16).")
+        return
+
+    psize = _select_main_problem_size(sub)
+    sub = sub[sub["problem_size"] == psize]
+    time_col = "total_median_s" if agg == "median" else "total_mean_s"
+
+    fig, ax = plt.subplots(figsize=(8.8, 5.2), dpi=160)
+    specs = [
+        ("torcpy", 1, 8, 1, "torcpy 1N/8P (stealing=1)", COLORS["accent"], "o", "-"),
+        ("torcpy", 1, 8, 0, "torcpy 1N/8P (stealing=0)", COLORS["amber"], "o", "--"),
+        ("torcpy", 2, 8, 1, "torcpy 2N/8P (stealing=1)", COLORS["accent_dark"], "s", "-"),
+        ("torcpy", 2, 8, 0, "torcpy 2N/8P (stealing=0)", COLORS["mute"], "s", "--"),
+        ("torcpy", 2, 16, 1, "torcpy 2N/16P (stealing=1)", COLORS["purple"], "D", "-"),
+        ("multiprocessing", 1, 8, 0, "multiprocessing 1N/8W", COLORS["green"], "^", "-."),
+    ]
+    plotted = 0
+    for lib, nodes, mp_p, steal, label, color, marker, ls in specs:
+        s = sub[
+            (sub["library"] == lib)
+            & (sub["nodes"] == nodes)
+            & (sub["mpi_procs"] == mp_p)
+            & (sub["torcpy_stealing"] == steal)
+        ].sort_values("chunksize")
+        if len(s) < 2:
+            continue
+        ax.plot(
+            s["chunksize"],
+            s[time_col],
+            label=label,
+            color=color,
+            marker=marker,
+            linestyle=ls,
+            linewidth=2.2,
+            markersize=7,
+        )
+        plotted += 1
+
+    if plotted == 0:
+        plt.close(fig)
+        return
+
+    ax.set_title(f"Wpływ chunksize — Nierówny map ({psize}, {agg})")
+    ax.set_xlabel("chunksize (liczba zadań w jednej porcji)")
+    ax.set_ylabel(f"Czas całkowity ({agg}) [s]")
+    ax.set_xticks(sorted(sub["chunksize"].unique()))
+    ax.grid(True)
+    ax.legend(fontsize=9.2)
+
+    out_path = out_dir / "impact_chunksize.png"
+    fig.tight_layout()
+    fig.savefig(out_path)
+    plt.close(fig)
+    print(f"[PLOT] Zapisano: {out_path}")
+
+
 def plot_overhead_breakdown(summary: pd.DataFrame, out_dir: Path) -> None:
     sub = summary[
         (summary["stage"].isin(["stage1", "manual", "smoke"]))
@@ -602,6 +665,7 @@ def main() -> None:
     plot_speedup(summary, "fibonacci", args.output_dir, args.agg)
     plot_stealing_impact(summary, args.output_dir, args.agg)
     plot_workers_gil_impact(summary, args.output_dir, args.agg)
+    plot_chunksize_impact(summary, args.output_dir, args.agg)
     plot_overhead_breakdown(summary, args.output_dir)
     plot_stage3_tuning(summary, args.output_dir, args.agg)
 

@@ -49,8 +49,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--base-work",
         type=int,
-        default=12000,
-        help="Bazowa liczba iteracji lekkiego zadania (domyślnie 12000).",
+        default=75000,
+        help="Bazowa liczba iteracji lekkiego zadania (domyślnie 75000).",
     )
     parser.add_argument(
         "--profile",

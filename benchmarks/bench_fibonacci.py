@@ -43,11 +43,11 @@ def parse_args() -> argparse.Namespace:
         choices=["sequential", "torcpy", "multiprocessing", "mpi4py_futures"],
         help="Biblioteka równoległa lub baseline sekwencyjny.",
     )
-    parser.add_argument("--n", type=int, default=38, help="Parametr n dla fib(n) (domyślnie 38).")
+    parser.add_argument("--n", type=int, default=40, help="Parametr n dla fib(n) (domyślnie 40).")
     parser.add_argument(
         "--cutoff",
         type=int,
-        default=26,
+        default=30,
         help="Próg odcięcia rekurencji równoległej (dla n <= cutoff liczy sekwencyjnie).",
     )
     parser.add_argument(
@@ -241,12 +241,14 @@ def _run_torcpy_main(args: argparse.Namespace) -> None:
     rows: list[dict[str, Any]] = []
     for rep in range(1, args.repeats + 1):
         t0 = time.perf_counter()
-        val, crit_dispatch_s = fib_torc_nested(args.n, args.cutoff)
+        val, crit_dispatch_s, leaf_cpu_s = fib_torc_nested(args.n, args.cutoff)
         total_s = time.perf_counter() - t0
         _verify_fib(args.n, val, expected)
 
         dispatch_s = min(crit_dispatch_s, total_s)
         compute_s = max(0.0, total_s - dispatch_s)
+        base_note = f"nested_tasks;leaf_cpu_s={leaf_cpu_s:.3f}"
+        row_notes = f"{args.notes};{base_note}" if args.notes else base_note
 
         rows.append(
             make_result_row(
@@ -266,14 +268,15 @@ def _run_torcpy_main(args: argparse.Namespace) -> None:
                 repeat=rep,
                 effective_workers=eff_workers,
                 stage=args.stage,
-                notes=args.notes or "nested_tasks",
+                notes=row_notes,
             )
         )
         print(
             f"[fibonacci][torcpy][N={nodes}][P={mpi_size}][W={torcpy_workers}]"
             f"[steal={int(stealing)}][n={args.n}][cut={args.cutoff}]"
             f"[sy={server_yt:g}][wy={worker_yt:g}][rep {rep}/{args.repeats}] "
-            f"dispatch={dispatch_s:.4f}s compute={compute_s:.4f}s total={total_s:.4f}s"
+            f"dispatch={dispatch_s:.4f}s wait+compute={compute_s:.4f}s "
+            f"leaf_cpu={leaf_cpu_s:.3f}s total={total_s:.4f}s"
         )
 
     prefix = f"fib_torcpy_N{nodes}_P{mpi_size}_W{torcpy_workers}_S{int(stealing)}_n{args.n}_c{args.cutoff}"
