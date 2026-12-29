@@ -1,0 +1,27 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Slurm and local logs
+logs/
+slurm-*.out
+slurm-*.err
+
+# Temporary / build files
+tmp/
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Keep results directory contents tracked (raw CSVs, merged CSV, plots, profiles)
+!results/
+!results/**
