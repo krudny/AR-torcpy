@@ -1,0 +1,3 @@
+JobID             State    Elapsed   TotalCPU     MaxRSS   NNodes      NCPUS 
+------------ ---------- ---------- ---------- ---------- -------- ---------- 
+22197915      COMPLETED   00:19:28   00:00:00                   2         96 

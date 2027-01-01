@@ -1,0 +1,5 @@
+method,workers,median_s,min_s,max_s
+torcpy_skew8_stealFalse,8,2.633772,2.632697,2.694933
+torcpy_skew8_stealTrue,8,1.338083,1.330530,1.450791
+torcpy_rand_stealFalse,8,1.266458,1.258199,1.309462
+torcpy_rand_stealTrue,8,1.135067,1.098641,1.208217

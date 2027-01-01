@@ -233,6 +233,43 @@ style: |
 
 ---
 
+# Zadania niezależne (embarrassingly parallel)
+
+<p class="cap" style="margin-bottom:14px">Zadania nie komunikują się ze sobą, więc nie trzeba ich synchronizować. Wystarczą trzy kroki: rozdzielić, policzyć, zebrać.</p>
+
+<svg class="pad" viewBox="-3 -3 1142 250" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a988f"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8512a"/></marker>
+</defs>
+<rect x="0" y="62" width="300" height="116" rx="14" class="bxa"/>
+<text x="150" y="112" text-anchor="middle" class="txb">orkiestrator</text>
+<text x="150" y="140" text-anchor="middle" class="txm">dzieli listę zadań</text>
+<rect x="348" y="0" width="440" height="44" rx="10" class="bx"/><text x="568" y="28" text-anchor="middle" class="tx">worker 1</text>
+<rect x="348" y="66" width="440" height="44" rx="10" class="bx"/><text x="568" y="94" text-anchor="middle" class="tx">worker 2</text>
+<rect x="348" y="130" width="440" height="44" rx="10" class="bx"/><text x="568" y="158" text-anchor="middle" class="tx">worker 3</text>
+<rect x="348" y="196" width="440" height="44" rx="10" class="bx"/><text x="568" y="224" text-anchor="middle" class="tx">worker 4</text>
+<rect x="836" y="62" width="300" height="116" rx="14" class="bxa"/>
+<text x="986" y="112" text-anchor="middle" class="txb">zbieranie</text>
+<text x="986" y="140" text-anchor="middle" class="txm">łączy wyniki w całość</text>
+<line x1="300" y1="100" x2="346" y2="22" class="lna" marker-end="url(#a3)"/>
+<line x1="300" y1="112" x2="346" y2="88" class="lna" marker-end="url(#a3)"/>
+<line x1="300" y1="128" x2="346" y2="152" class="lna" marker-end="url(#a3)"/>
+<line x1="300" y1="140" x2="346" y2="218" class="lna" marker-end="url(#a3)"/>
+<line x1="790" y1="22" x2="834" y2="100" class="ln" marker-end="url(#g3)"/>
+<line x1="790" y1="88" x2="834" y2="112" class="ln" marker-end="url(#g3)"/>
+<line x1="790" y1="152" x2="834" y2="128" class="ln" marker-end="url(#g3)"/>
+<line x1="790" y1="218" x2="834" y2="140" class="ln" marker-end="url(#g3)"/>
+</svg>
+
+<div class="row" style="margin-top:14px;grid-template-columns:300px 1fr 300px;column-gap:48px">
+<div class="box note"><b>1 · Rozdzielenie</b><br>lista obrazów ImageNet dzielona na porcje po 32</div>
+<div class="box note"><b>2 · Liczenie</b><br>każdy worker niezależnie wczytuje obraz, zmienia rozmiar i stosuje filtry</div>
+<div class="box note acc"><b>3 · Zbieranie</b><br>wyniki wracają do orkiestratora i trafiają do jednego pliku HDF5</div>
+</div>
+
+---
+
 # Czym jest torcpy?
 
 <div class="g3">

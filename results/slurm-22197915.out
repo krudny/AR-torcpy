@@ -1,0 +1,7 @@
+ gompi/2023b unloaded.
+ python/3.11.5-gcccore-13.2.0 unloaded.
+ mpi4py/3.1.5-gompi-2023b unloaded.
+ gompi/2023b loaded.
+ python/3.11.5-gcccore-13.2.0 loaded.
+ mpi4py/3.1.5-gompi-2023b loaded.
+DONE

@@ -1,0 +1,96 @@
+=== skew8 steal=False ===
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mMPI.Query_thread returns 3[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mInfo: MPI.Query_thread returns MPI.THREAD_MULTIPLE[0m
+[32mTORCPY: main starts[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+CSV,torcpy_skew8_stealFalse,8,2.633772,2.632697,2.694933
+[32mTORCPY: node[0]: created=600, executed=75[0m
+[32mTORCPY: node[2]: created=0, executed=75[0m
+[32mTORCPY: node[1]: created=0, executed=75[0m
+[32mTORCPY: node[3]: created=0, executed=75[0m
+[32mTORCPY: node[6]: created=0, executed=75[0m
+[32mTORCPY: node[5]: created=0, executed=75[0m
+[32mTORCPY: node[4]: created=0, executed=75[0m
+[32mTORCPY: node[7]: created=0, executed=75[0m
+=== skew8 steal=True ===
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mMPI.Query_thread returns 3[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mInfo: MPI.Query_thread returns MPI.THREAD_MULTIPLE[0m
+[32mTORCPY: main starts[0m
+CSV,torcpy_skew8_stealTrue,8,1.338083,1.330530,1.450791
+[32mTORCPY: node[0]: created=600, executed=31[0m
+[32mTORCPY: node[3]: created=0, executed=89[0m
+[32mTORCPY: node[6]: created=0, executed=74[0m
+[32mTORCPY: node[4]: created=0, executed=77[0m
+[32mTORCPY: node[7]: created=0, executed=77[0m
+[32mTORCPY: node[2]: created=0, executed=89[0m
+[32mTORCPY: node[5]: created=0, executed=75[0m
+[32mTORCPY: node[1]: created=0, executed=88[0m
+[1798586700.123077] [ac0115:118508:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x1966fc0 was not matched
+[1798586700.123896] [ac0114:182522:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x1ba8fc0 was not matched
+[1798586700.124026] [ac0114:182524:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x2716ec0 was not matched
+[1798586700.124203] [ac0115:118506:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0xf7efc0 was not matched
+[1798586700.124213] [ac0115:118506:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0xf7f080 was not matched
+[1798586700.124675] [ac0115:118509:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x1f7f080 was not matched
+=== rand steal=False ===
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mMPI.Query_thread returns 3[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mInfo: MPI.Query_thread returns MPI.THREAD_MULTIPLE[0m
+[32mTORCPY: main starts[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+CSV,torcpy_rand_stealFalse,8,1.266458,1.258199,1.309462
+[32mTORCPY: node[0]: created=600, executed=75[0m
+[32mTORCPY: node[3]: created=0, executed=75[0m
+[32mTORCPY: node[1]: created=0, executed=75[0m
+[32mTORCPY: node[2]: created=0, executed=75[0m
+[32mTORCPY: node[6]: created=0, executed=75[0m
+[32mTORCPY: node[4]: created=0, executed=75[0m
+[32mTORCPY: node[5]: created=0, executed=75[0m
+[32mTORCPY: node[7]: created=0, executed=75[0m
+=== rand steal=True ===
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mMPI.Query_thread returns 3[0m
+[34m[torcpy.runtime[0m [1;30mWARNING][0m  [33mInfo: MPI.Query_thread returns MPI.THREAD_MULTIPLE[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+[32mTORCPY: main starts[0m
+[34m[torcpy.runtime[0m [1;30mDEBUG][0m  [32mmpi4py module was succesfully imported[0m
+CSV,torcpy_rand_stealTrue,8,1.135067,1.098641,1.208217
+[32mTORCPY: node[0]: created=600, executed=71[0m
+[32mTORCPY: node[2]: created=0, executed=79[0m
+[32mTORCPY: node[5]: created=0, executed=76[0m
+[32mTORCPY: node[3]: created=0, executed=77[0m
+[32mTORCPY: node[7]: created=0, executed=77[0m
+[32mTORCPY: node[6]: created=0, executed=75[0m
+[32mTORCPY: node[4]: created=0, executed=76[0m
+[32mTORCPY: node[1]: created=0, executed=69[0m
+[1798586711.977043] [ac0115:118580:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x15198c006980 was not matched
+[1798586711.979040] [ac0115:118579:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x1168080 was not matched
+[1798586711.979049] [ac0115:118579:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x1167fc0 was not matched
+[1798586711.979327] [ac0114:182586:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x1fc2f80 was not matched
+[1798586711.979440] [ac0115:118577:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x2ffa000 was not matched
+[1798586711.979533] [ac0115:118578:0]       tag_match.c:62   UCX  WARN  unexpected tag-receive descriptor 0x181efc0 was not matched

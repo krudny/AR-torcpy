@@ -30,7 +30,22 @@ Artykuł: Hadjidoukas i in. (IBM Research Zurich), SoftwareX 12 (2020) 100517. W
 
 **Możliwe pytanie:** „Czym to się różni od zwykłego multiprocessingu?" Odpowiedź: multiprocessing działa tylko na jednym komputerze, a torcpy także na wielu.
 
-## Slajd 3: czym jest torcpy?
+## Slajd 3: zadania niezależne (embarrassingly parallel)
+
+**O co chodzi:** „embarrassingly parallel" (dosłownie „żenująco równoległe") to najłatwiejszy rodzaj równoległości: zadania są niezależne i nie muszą się ze sobą komunikować, więc nie trzeba ich synchronizować. Nazwa nie oznacza, że coś jest złe, tylko że zrównoleglenie jest „zbyt proste, żeby było czym się chwalić" [W].
+
+**Trzy kroki:**
+1. **Rozdzielenie:** orkiestrator (u nas proces 0 z funkcją `main`) dzieli listę zadań i rozdaje je workerom.
+2. **Liczenie:** każdy worker robi swoje zadania sam, bez rozmów z innymi.
+3. **Zbieranie:** wyniki wracają do orkiestratora, który łączy je w całość.
+
+**Przykład z artykułu [A]:** przygotowanie obrazów ImageNet do uczenia sieci. `torc.map` rozdziela obrazy porcjami po 32 (`chunksize`). Każde zadanie wczytuje obraz, zmienia rozmiar i stosuje filtry. Wyniki wracają i są zapisywane do jednego pliku HDF5. Z takimi zadaniami torcpy radzi sobie najlepiej.
+
+**Powiązanie z kolejnymi slajdami:** to jest ten schemat, który torcpy automatyzuje (slajd 4 i dalej). Kradzież zadań (slajd 8) pomaga, gdy zadania trwają różnie długo.
+
+**Możliwe pytanie:** „Skoro zadania są niezależne, po co cokolwiek poza pętlą?" Odpowiedź: ktoś musi je rozdać, zebrać wyniki i dopilnować, żeby żaden worker nie czekał bez pracy.
+
+## Slajd 4: czym jest torcpy?
 
 **O co chodzi:** to biblioteka do tzw. równoległości zadaniowej (task parallelism). Rozdajesz wiele zadań, a biblioteka sama dba o to, kto je liczy.
 
@@ -40,7 +55,7 @@ Artykuł: Hadjidoukas i in. (IBM Research Zurich), SoftwareX 12 (2020) 100517. W
 
 **Możliwe pytanie:** „Po co `if __name__ == '__main__'`?" Odpowiedź: artykuł mówi, że `start` jest funkcją kolektywną i musi być wywołana wewnątrz `__main__` [A].
 
-## Slajd 4: czemu torcpy, a nie natywne API Pythona?
+## Slajd 5: czemu torcpy, a nie natywne API Pythona?
 
 **O co chodzi:** `concurrent.futures` to wbudowany w Pythona moduł (od wersji 3.2) do równoległego liczenia zadań. `ProcessPoolExecutor` rozdaje zadania procesom, a `ThreadPoolExecutor` wątkom [A]. Interfejs jest ten sam co w torcpy (PEP 3148): `submit`, `map`, `wait`. Różnica jest w tym, gdzie to działa.
 
@@ -53,7 +68,7 @@ Artykuł: Hadjidoukas i in. (IBM Research Zurich), SoftwareX 12 (2020) 100517. W
 
 **Możliwe pytanie:** „Po co torcpy, skoro wystarczy `concurrent.futures`?" Odpowiedź: gdy wystarczy jeden komputer, faktycznie wystarczy. torcpy ma sens, gdy zadań jest tyle, że potrzeba kilku węzłów klastra.
 
-## Slajd 5: do czego się przydaje
+## Slajd 6: do czego się przydaje
 
 **O co chodzi:** wszystkie cztery zastosowania mają wspólną cechę: dużo niezależnych obliczeń.
 
@@ -69,7 +84,7 @@ Artykuł: Hadjidoukas i in. (IBM Research Zurich), SoftwareX 12 (2020) 100517. W
 
 **Uwaga:** artykuł podaje też, że TMCMC osiągnął ponad 90% efektywności na 1024 węzłach Piz Daint. Dotyczyło to wersji C/C++ (TORC), a nie samego torcpy [A]. Nie przypisujcie tego torcpy.
 
-## Slajd 6: jak to zrównoleglono?
+## Slajd 7: jak to zrównoleglono?
 
 **O co chodzi:** program to wiele procesów MPI, zwykle jeden na węzeł. Każdy proces ma trzy elementy [A]:
 
@@ -88,9 +103,9 @@ Artykuł: Hadjidoukas i in. (IBM Research Zurich), SoftwareX 12 (2020) 100517. W
 - Wynik zadania wraca do procesu, który je utworzył.
 - Rysunek jest uproszczony: jeden proces na węzeł. Artykuł pisze tak samo.
 
-**Możliwe pytanie:** „Dlaczego wątki, skoro Python ma GIL?" Odpowiedź na slajdzie 9.
+**Możliwe pytanie:** „Dlaczego wątki, skoro Python ma GIL?" Odpowiedź na slajdzie 10.
 
-## Slajd 7: work stealing
+## Slajd 8: work stealing
 
 **O co chodzi:** kradzież pracy to równoważenie obciążenia. Jeśli worker skończył swoje zadania, a inny proces ma ich za dużo, bezczynny worker bierze zadania od niego. Przydaje się, gdy zadania trwają różnie długo.
 
@@ -107,7 +122,7 @@ Serwer używa nieblokujących wywołań MPI z oddawaniem procesora, bo blokując
 
 **Możliwe pytanie:** „Skąd serwer wie, że ma wolne zadania?" Z własnych kolejek. Nie ma centralnego planisty, każdy proces ma swoje.
 
-## Slajd 8: narzędzia i porównanie z innymi
+## Slajd 9: narzędzia i porównanie z innymi
 
 **Narzędzia [A]:** Python, mpi4py (wiązania MPI dla Pythona), moduły standardowe `threading` i `queue`.
 
@@ -121,7 +136,7 @@ Serwer używa nieblokujących wywołań MPI z oddawaniem procesora, bo blokując
 
 **Pytanie:** „Dlaczego Dask nie ma PEP 3148?" Odpowiedź: tak podaje artykuł (wersja Dask 1.2.2). Nowsze wersje mogą się różnić.
 
-## Slajd 9: ograniczenie GIL
+## Slajd 10: ograniczenie GIL
 
 **O co chodzi:** GIL (Global Interpreter Lock) to blokada w interpreterze Pythona. W jednym procesie kod Pythona wykonuje naraz tylko jeden wątek, choćby wątków było cztery. Pozostałe czekają na swoją kolej. Artykuł zaznacza, że przy wielu workerach wykonujących kod Pythona wydajność jest przez to ograniczona [A].
 
@@ -135,7 +150,7 @@ Serwer używa nieblokujących wywołań MPI z oddawaniem procesora, bo blokując
 
 **Możliwe pytanie:** „To po co torcpy ma wątki?" Odpowiedź: workery to wątki, a wątek serwera działa obok nich. Artykuł mówi, że ta kombinacja daje elastyczność (tryb MPI+X) [A].
 
-## Slajd 10: środowisko, klaster Ares
+## Slajd 11: środowisko, klaster Ares
 
 **O co chodzi:** to droga programu od kodu do wyniku na klastrze.
 - **Ares** to klaster ACK Cyfronet AGH.
@@ -145,11 +160,11 @@ Serwer używa nieblokujących wywołań MPI z oddawaniem procesora, bo blokując
 - **torcpy** w tych procesach rozdaje zadania.
 - **Pomiary:** czasy i profile.
 
-Wstępny test uruchomienia zakończył się powodzeniem [N]. Szczegóły na slajdzie 11.
+Wstępny test uruchomienia zakończył się powodzeniem [N]. Szczegóły na slajdzie 12.
 
 **Uwaga:** artykuł testowano na Pythonie 3.6.9 i IBM Spectrum MPI [A]. My mamy Python 3.11 i OpenMPI, więc wyniki bezwzględne mogą się różnić.
 
-## Slajd 11: wstępny test, przykład uruchomienia
+## Slajd 12: wstępny test, przykład uruchomienia
 
 Dane z wyjścia są z naszego uruchomienia na Aresie [N]. Kod `test_map.py` to uproszczony przykład napisany pod to wyjście. Prawdziwy skrypt może się różnić.
 
@@ -171,7 +186,7 @@ Dane z wyjścia są z naszego uruchomienia na Aresie [N]. Kod `test_map.py` to u
 
 **Nie pokazujemy** wcześniejszej nieudanej próby (job 21957754, `FAILED` po 1 s). To normalne przy konfiguracji skryptu.
 
-## Slajd 12: plan testów
+## Slajd 13: plan testów
 
 **O co chodzi:** wyniki mają mówić, kiedy torcpy się opłaca.
 
@@ -188,10 +203,10 @@ Dane z wyjścia są z naszego uruchomienia na Aresie [N]. Kod `test_map.py` to u
 
 **Pomysł:** autorzy stroili torcpy na benchmarkach z `mpi4py.futures` (`run_julia.py`, `perf_primes.py`) [A]. Można ich użyć jako gotowych testów.
 
-## Slajd 13: monitoring i ulepszenie
+## Slajd 14: monitoring i ulepszenie
 
 **Monitoring:**
-- **`sacct`:** polecenie Slurma, które pokazuje czas i zużycie zasobów zlecenia [W]. Już go używamy (slajd 11).
+- **`sacct`:** polecenie Slurma, które pokazuje czas i zużycie zasobów zlecenia [W]. Już go używamy (slajd 12).
 - **`py-spy`:** profiler Pythona, pokazuje, które funkcje zjadają czas [W]. Nie wymaga zmian w kodzie.
 - **Własne timery:** mierzymy osobno rozdawanie i liczenie (artykuł mierzył spawnowanie, wykonanie i czekanie razem [A]).
 
@@ -202,7 +217,7 @@ Dane z wyjścia są z naszego uruchomienia na Aresie [N]. Kod `test_map.py` to u
 
 **Wykres (schemat):** pokazuje, co chcemy uzyskać. Przerywana szara linia to idealne skalowanie, szara to ustawienia domyślne, pomarańczowa to po strojeniu. Kształt krzywych jest ilustracyjny, bez liczb. Prawdziwe wykresy zrobimy z pomiarów.
 
-## Slajd 14: harmonogram i ryzyka
+## Slajd 15: harmonogram i ryzyka
 
 **Harmonogram:** benchmarki i monitoring przed konsultacjami 4.01, kiedy pokażemy pierwsze wyniki. Po nich ulepszenie (strojenie parametrów) i sprawozdanie, a 18.01 prezentacja projektu. Podział kroków wokół 4.01 to nasze założenie, bo nie mamy dat pośrednich.
 
@@ -212,13 +227,13 @@ Dane z wyjścia są z naszego uruchomienia na Aresie [N]. Kod `test_map.py` to u
 - **Ograniczone profilowanie:** trudno zajrzeć naraz w wątki Pythona i MPI.
 - **Czwarte ryzyko, którego nie ma na slajdzie:** artykuł wymienia obsługę wyjątków w zadaniach i lepszą zgodność z PEP 3148 jako plany autorów [A]. Wynika z tego, że w wersji 0.1 mogą być braki. Warto sprawdzić, co się dzieje, gdy zadanie rzuci wyjątek.
 
-## Slajd 15: źródła
+## Slajd 16: źródła
 
 - P. E. Hadjidoukas, A. Bartezzaghi, F. Scheidegger, R. Istrate, C. Bekas, A. C. I. Malossi, *torcpy: Supporting task parallelism in Python*, SoftwareX 12 (2020) 100517, doi:10.1016/j.softx.2020.100517.
 - github.com/IBM/torc_py (kod i dokumentacja).
 - docs.hpc.cyfronet.pl (dokumentacja klastra Ares).
 
-## Slajd 16: dziękujemy za uwagę
+## Slajd 17: dziękujemy za uwagę
 
 Podpis: Kamil Rudny, Oliwia Łośko, Algorytmy Równoległe, Akademia Górniczo-Hutnicza w Krakowie.
 
