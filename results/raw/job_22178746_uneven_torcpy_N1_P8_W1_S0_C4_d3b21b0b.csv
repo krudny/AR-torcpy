@@ -1,0 +1,4 @@
+timestamp,job_id,benchmark,library,nodes,mpi_procs,torcpy_workers,torcpy_stealing,chunksize,server_yieldtime,worker_yieldtime,dispatch_time_s,compute_time_s,total_time_s,problem_size,repeat,effective_workers,stage,notes
+2026-12-29T11:49:34Z,22178746,uneven_map,torcpy,1,8,1,0,4,0.01,0.01,0.000655,2.914523,2.915178,tasks=256;base=75000;profile=skewed,1,8,stage1,chunk_sweep
+2026-12-29T11:49:37Z,22178746,uneven_map,torcpy,1,8,1,0,4,0.01,0.01,0.000981,2.920233,2.921214,tasks=256;base=75000;profile=skewed,2,8,stage1,chunk_sweep
+2026-12-29T11:49:40Z,22178746,uneven_map,torcpy,1,8,1,0,4,0.01,0.01,0.000658,2.919633,2.920292,tasks=256;base=75000;profile=skewed,3,8,stage1,chunk_sweep

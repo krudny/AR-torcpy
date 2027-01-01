@@ -1,0 +1,4 @@
+timestamp,job_id,benchmark,library,nodes,mpi_procs,torcpy_workers,torcpy_stealing,chunksize,server_yieldtime,worker_yieldtime,dispatch_time_s,compute_time_s,total_time_s,problem_size,repeat,effective_workers,stage,notes
+2026-12-29T11:41:16Z,22178749,fibonacci,mpi4py_futures,1,9,1,0,1,0,0,0.001131,2.309273,2.310405,n=40;cutoff=30,1,8,stage1,flat_leaves=144;master_plus_8_workers
+2026-12-29T11:41:18Z,22178749,fibonacci,mpi4py_futures,1,9,1,0,1,0,0,0.000512,2.281738,2.282250,n=40;cutoff=30,2,8,stage1,flat_leaves=144;master_plus_8_workers
+2026-12-29T11:41:21Z,22178749,fibonacci,mpi4py_futures,1,9,1,0,1,0,0,0.000438,2.279864,2.280301,n=40;cutoff=30,3,8,stage1,flat_leaves=144;master_plus_8_workers

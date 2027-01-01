@@ -1,0 +1,2 @@
+timestamp,job_id,benchmark,library,nodes,mpi_procs,torcpy_workers,torcpy_stealing,chunksize,server_yieldtime,worker_yieldtime,dispatch_time_s,compute_time_s,total_time_s,problem_size,repeat,effective_workers,stage,notes
+2026-12-29T11:15:46Z,22178584,fibonacci,torcpy,2,8,1,1,1,0.01,0.01,0.000232,2.220076,2.220308,n=33;cutoff=26,1,8,smoke,nested_tasks

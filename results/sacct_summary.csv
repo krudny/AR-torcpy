@@ -1,0 +1,8 @@
+JobID,JobName,State,Elapsed,NNodes,NCPUS,MaxRSS,Tag
+22178584,torcpy_smoke,COMPLETED,00:00:15,2,16,,smoke_test
+22178745,s1_1node_baseline_mp,COMPLETED,00:05:00,1,16,,s1_1node_baseline_mp
+22178746,s1_1node_torcpy_w1,COMPLETED,00:12:10,1,32,,s1_1node_torcpy_w1
+22178747,s1_1node_torcpy_threads,COMPLETED,00:11:50,1,20,,s1_1node_torcpy_threads
+22178748,s1_2nodes_torcpy,COMPLETED,00:08:41,2,48,,s1_2nodes_torcpy
+22178749,s1_1node_mpi4py_futures,COMPLETED,00:03:32,1,17,,s1_1node_mpi4py_futures
+22178750,s1_2nodes_mpi4py_futures,COMPLETED,00:01:52,2,18,,s1_2nodes_mpi4py_futures
